@@ -1,0 +1,362 @@
+[
+  {
+    "id": "part-0986bb0714",
+    "name": "Kit Pastilha de Freio Dianteira — Novo Polo / Virtus MSI",
+    "category": "Freios",
+    "oem": "0986BB0714",
+    "equivalents": ["SYL 1042", "COBREQ N-252", "COBREQ N-2176", "TECPADS TEC5280"],
+    "vehicles": "VW Novo Polo 1.0 MPI / 1.6 MSI (2017–2022), Virtus 1.6 MSI (2018–2022), Gol G7/G8, Voyage, Saveiro G7/G8, Fox/SpaceFox 1.6, Up! 1.0 TSI (2014–2019)",
+    "verdict": "Primeira Linha Segura",
+    "specs": [
+      { "label": "Código Bosch", "value": "0986BB0714" },
+      { "label": "Sistema de freio", "value": "TEVES" },
+      { "label": "Eixo", "value": "Dianteiro (jogo completo)" },
+      { "label": "Equiv. principais", "value": "SYL 1042 / Cobreq N-2176" }
+    ],
+    "analysis": "Para o sistema TEVES aplicado no Novo Polo 1.6 MSI, Virtus e linha Gol/Fox, a pastilha Bosch (0986BB0714) entrega frenagem progressiva, baixo ruído e desgaste equilibrado do disco. As linhas de primeira linha SYL (1042), Cobreq (N-252 / N-2176) e Tecpads (TEC5280) também são opções confiáveis para uso urbano e rodoviário.",
+    "tips": [
+      "Sempre substitua o jogo completo nas duas rodas dianteiras (esquerdo e direito) ao mesmo tempo.",
+      "Verifique a espessura mínima e a presença de sulcos ou empenamento nos discos de freio antes de montar pastilhas novas.",
+      "Limpe as pinças e lubrifique apenas os pinos deslizantes com graxa específica para freios (nunca no material de atrito).",
+      "Após a montagem, bombeie o pedal de freio antes de sair com o carro e faça o assentamento suave nos primeiros 200 km."
+    ],
+    "offers": [
+      {
+        "id": "off-ml-polo",
+        "brand": "Bosch (0986BB0714)",
+        "category": "Original",
+        "rating": 5,
+        "price": 0,
+        "marketplace": "Mercado Livre",
+        "item_id": "MLB6754026652",
+        "url": "https://meli.la/1WKPvmR",
+        "status": "active",
+        "price_updated_at": null
+      },
+      {
+        "id": "off-sh-polo",
+        "brand": "Espaço reservado (Shopee)",
+        "category": "Primeira Linha",
+        "rating": 4,
+        "price": 0,
+        "marketplace": "Shopee",
+        "item_id": "",
+        "url": "",
+        "status": "pending",
+        "price_updated_at": null
+      },
+      {
+        "id": "off-az-polo",
+        "brand": "Espaço reservado (Amazon)",
+        "category": "Primeira Linha",
+        "rating": 4,
+        "price": 0,
+        "marketplace": "Amazon",
+        "item_id": "",
+        "url": "",
+        "status": "pending",
+        "price_updated_at": null
+      }
+    ]
+  },
+  {
+    "id": "part-46480362",
+    "name": "Jogo com 4 Velas de Ignição — Linha Fire / Flex (NGK BKR6E-D)",
+    "category": "Ignição & Elétrica",
+    "oem": "46480362",
+    "equivalents": ["NGK BKR6E-D", "NGK BKR6E", "EAN 7897707510429"],
+    "vehicles": "Fiat Palio, Siena, Strada, Uno (motores Fire / Fire Flex 1.0, 1.3 e 1.4 8V), Fiorino, Doblò; Peugeot 206/207 1.4 Flex; Citroën C3 1.4 Flex",
+    "verdict": "Priorize Original",
+    "specs": [
+      { "label": "Modelo NGK", "value": "BKR6E-D (Linha Green)" },
+      { "label": "Quantidade", "value": "Jogo com 4 velas" },
+      { "label": "OEM Fiat/Mopar", "value": "46480362" },
+      { "label": "Aplicação", "value": "Motores Fire / Flex / 1.4 PSA" }
+    ],
+    "analysis": "Nos motores Fiat Fire/Fire Flex e PSA 1.4, a vela NGK BKR6E-D (também fornecida na embalagem genuína Fiat/Mopar sob o código 46480362) é a referência de fábrica: entrega partida mais rápida, combustão estável e excelente durabilidade. Atenção redobrada contra falsificações em marketplaces.",
+    "tips": [
+      "Aguarde o motor esfriar completamente antes de remover as velas antigas para não danificar a rosca de alumínio do cabeçote.",
+      "Confira a folga dos eletrodos (gap) conforme o manual do seu veículo antes da instalação.",
+      "Rosqueie as velas primeiro com a mão para evitar entrar torto; finalize o aperto respeitando o torque recomendado.",
+      "Aproveite a troca para inspecionar os cabos de vela e bobinas quanto a ressecamento ou marcas de fuga de corrente."
+    ],
+    "offers": [
+      {
+        "id": "off-ml-vela",
+        "brand": "NGK BKR6E-D (Jogo c/ 4)",
+        "category": "Original",
+        "rating": 5,
+        "price": 0,
+        "marketplace": "Mercado Livre",
+        "item_id": "MLB5300248932",
+        "url": "https://www.mercadolivre.com.br/jogo-velas-ignicao-palio-siena-strada-uno-peugeot-ng-bkr6e-d/up/MLBU3040957268",
+        "status": "active",
+        "price_updated_at": null
+      },
+      {
+        "id": "off-sh-vela",
+        "brand": "Espaço reservado (Shopee)",
+        "category": "Primeira Linha",
+        "rating": 4,
+        "price": 0,
+        "marketplace": "Shopee",
+        "item_id": "",
+        "url": "",
+        "status": "pending",
+        "price_updated_at": null
+      },
+      {
+        "id": "off-az-vela",
+        "brand": "Espaço reservado (Amazon)",
+        "category": "Primeira Linha",
+        "rating": 4,
+        "price": 0,
+        "marketplace": "Amazon",
+        "item_id": "",
+        "url": "",
+        "status": "pending",
+        "price_updated_at": null
+      }
+    ]
+  },
+  {
+    "id": "part-98ku-8k218-aa",
+    "name": "Reservatório de Água + Tampa Original (2 Bicos)",
+    "category": "Arrefecimento",
+    "oem": "98KU-8K218-AA",
+    "equivalents": ["7S55-8100-AA", "96FB-8K218-BG", "Gonel G-1107", "Flório 12409", "MG1904", "TR5055"],
+    "vehicles": "Ford Ka 1.0 8V Endura (1997–1999) e Ford Ka 1.0 / 1.6 Zetec Rocam (1999–2013) — configuração 2 saídas/bicos",
+    "verdict": "Priorize Original",
+    "specs": [
+      { "label": "Configuração", "value": "2 Bicos (saídas de mangueira)" },
+      { "label": "OEM Tampa", "value": "7S55-8100-AA (Original Ford)" },
+      { "label": "Material", "value": "Polímero de alta resistência térmica" },
+      { "label": "Atenção", "value": "Não serve no Novo Ka 1.0/1.5 (2014+)" }
+    ],
+    "analysis": "Nos motores Endura e Zetec Rocam (Ka 1997 a 2013), o reservatório resseca com o tempo devido aos ciclos térmicos. Priorizar o kit com tampa original Ford (código 7S55-8100-AA) garante vedação confiável. Como alternativas de primeira linha para o reservatório, Gonel (G-1107), Flório (12409) e MG (MG1904) têm bom histórico de encaixe.",
+    "tips": [
+      "Aguarde o motor esfriar completamente antes de desconectar mangueiras ou abrir a tampa do reservatório.",
+      "Confirme antes da compra se o seu reservatório atual possui 2 bicos/saídas (padrão Ka 97–13) ou 3 saídas.",
+      "Aproveite a troca para inspecionar as abraçadeiras e as mangueiras de retorno.",
+      "Após montar, faça a sangria do sistema e utilize aditivo na proporção recomendada com água desmineralizada."
+    ],
+    "offers": [
+      {
+        "id": "off-ml-ka97",
+        "brand": "Kit Original Ford (c/ Tampa)",
+        "category": "Original",
+        "rating": 5,
+        "price": 0,
+        "marketplace": "Mercado Livre",
+        "item_id": "MLB3695499807",
+        "url": "https://meli.la/1GxCvrY",
+        "status": "active",
+        "price_updated_at": null
+      },
+      {
+        "id": "off-sh-ka97",
+        "brand": "Espaço reservado (Shopee)",
+        "category": "Primeira Linha",
+        "rating": 4,
+        "price": 0,
+        "marketplace": "Shopee",
+        "item_id": "",
+        "url": "",
+        "status": "pending",
+        "price_updated_at": null
+      },
+      {
+        "id": "off-az-ka97",
+        "brand": "Espaço reservado (Amazon)",
+        "category": "Primeira Linha",
+        "rating": 4,
+        "price": 0,
+        "marketplace": "Amazon",
+        "item_id": "",
+        "url": "",
+        "status": "pending",
+        "price_updated_at": null
+      }
+    ]
+  },
+  {
+    "id": "part-be8z-8100-a",
+    "name": "Tampa do Reservatório de Expansão do Radiador",
+    "category": "Arrefecimento",
+    "oem": "BE8Z-8100-A",
+    "equivalents": ["DG9Z-8100-A", "DG93-8101-AA", "TC6551", "BC4006", "25179-5"],
+    "vehicles": "Ford Novo Ka 1.0 12V TiVCT (2014–2021), Novo Ka 1.5 16V Sigma (2014–2018), New Fiesta 1.5/1.6 16V Sigma (2010–2019), Nova EcoSport 1.6/2.0 (2012–2017)",
+    "verdict": "Priorize Original",
+    "specs": [
+      { "label": "Pressão de alívio", "value": "145 kPa / 21 PSI (~1,45 bar)" },
+      { "label": "Código revisado", "value": "DG9Z-8100-A (Ford Motorcraft)" },
+      { "label": "Tipo de válvula", "value": "Valvulada com vedação O-ring" },
+      { "label": "Restrição", "value": "Conferir código no motor 1.5 Dragon" }
+    ],
+    "analysis": "A tampa do reservatório atua como válvula de segurança do sistema de arrefecimento. A versão Original Ford Motorcraft (código revisado DG9Z-8100-A) é a escolha mais confiável pela calibração exata em 145 kPa (21 PSI). Como alternativa de primeira linha, a Jahu (25179-5) entrega boa vedação.",
+    "tips": [
+      "Aguarde o motor esfriar completamente antes de retirar a tampa antiga.",
+      "Compare o anel O-ring e a altura da válvula interna da peça nova com a original antes de rosquear.",
+      "Limpe o bocal do reservatório com pano úmido para remover resíduos de aditivo cristalizado.",
+      "Aperte até ouvir ou sentir o batente de encaixe firme — não force além do fim de curso."
+    ],
+    "offers": [
+      {
+        "id": "off-1",
+        "brand": "Ford Motorcraft",
+        "category": "Original",
+        "rating": 5,
+        "price": 79.9,
+        "marketplace": "Mercado Livre",
+        "item_id": "",
+        "url": "https://lista.mercadolivre.com.br/tampa-reservatorio-DG9Z8100A-BE8Z8100A",
+        "status": "active",
+        "price_updated_at": null
+      },
+      {
+        "id": "off-2",
+        "brand": "Jahu (25179-5)",
+        "category": "Primeira Linha",
+        "rating": 4,
+        "price": 34.9,
+        "marketplace": "Amazon",
+        "item_id": "",
+        "url": "https://www.amazon.com.br/s?k=tampa+reservatorio+ford+ka+DG9Z8100A",
+        "status": "active",
+        "price_updated_at": null
+      },
+      {
+        "id": "off-3",
+        "brand": "Paralela Genérica",
+        "category": "Paralela",
+        "rating": 2,
+        "price": 19.9,
+        "marketplace": "Shopee",
+        "item_id": "",
+        "url": "https://shopee.com.br/search?keyword=tampa%20reservatorio%20ford%20ka%20BE8Z8100A",
+        "status": "active",
+        "price_updated_at": null
+      }
+    ]
+  },
+  {
+    "id": "part-8v51-18d543-aa",
+    "name": "Filtro de Cabine (Ar-Condicionado)",
+    "category": "Filtragem",
+    "oem": "8V51-18D543-AA",
+    "equivalents": ["TECFIL ACP205", "WEGA AKX-35347F", "MANN-FILTER CU 2436"],
+    "vehicles": "Ford Novo Ka 1.0 12V TiVCT e 1.5 16V Sigma (2015–2021), Ka+ Sedan (2015–2019), New Fiesta 1.5/1.6 16V, EcoSport 1.5/1.6/2.0 (2012–2021)",
+    "verdict": "Melhor Custo-Benefício",
+    "specs": [
+      { "label": "Comprimento ref.", "value": "19 cm" },
+      { "label": "Estrutura", "value": "Flexível (encaixe lateral)" },
+      { "label": "Elemento filtrante", "value": "Particulado (poeira e pólen)" },
+      { "label": "Intervalo de troca", "value": "10.000 km ou 6 meses" }
+    ],
+    "analysis": "No filtro de cabine, marcas de primeira linha como Tecfil (ACP205), Wega (AKX-35347F) e Mann-Filter (CU 2436) atendem perfeitamente às dimensões e à vedação da caixa de ar do Novo Ka e New Fiesta.",
+    "tips": [
+      "Observe a seta de fluxo de ar ('AIR FLOW') impressa na lateral do filtro antes de encaixá-lo.",
+      "Aproveite a abertura do compartimento para aspirar folhas secas e poeira acumulada.",
+      "Não dobre excessivamente a moldura ao inserir para não rasgar o papel filtrante.",
+      "Se houver odor de mofo, troque o filtro antes de aplicar higienizador na caixa evaporadora."
+    ],
+    "offers": [
+      {
+        "id": "off-4",
+        "brand": "Tecfil (ACP205)",
+        "category": "Primeira Linha",
+        "rating": 4,
+        "price": 12.53,
+        "marketplace": "Mercado Livre",
+        "item_id": "",
+        "url": "https://lista.mercadolivre.com.br/filtro-cabine-tecfil-acp205",
+        "status": "active",
+        "price_updated_at": null
+      },
+      {
+        "id": "off-5",
+        "brand": "Wega (AKX-35347F)",
+        "category": "Primeira Linha",
+        "rating": 4,
+        "price": 24.75,
+        "marketplace": "Shopee",
+        "item_id": "",
+        "url": "https://shopee.com.br/search?keyword=filtro%20cabine%20wega%20AKX35347F",
+        "status": "active",
+        "price_updated_at": null
+      },
+      {
+        "id": "off-6",
+        "brand": "Mann-Filter (CU 2436)",
+        "category": "Original",
+        "rating": 5,
+        "price": 39.9,
+        "marketplace": "Amazon",
+        "item_id": "",
+        "url": "https://www.amazon.com.br/s?k=mann+filter+CU2436+ford+ka",
+        "status": "active",
+        "price_updated_at": null
+      }
+    ]
+  },
+  {
+    "id": "part-e3b5-17528-ab",
+    "name": "Par de Palhetas Limpadoras de Para-brisa (Dianteiras)",
+    "category": "Visibilidade",
+    "oem": "E3B5-17528-AB",
+    "equivalents": ["Dyna SD4", "Bosch Aerotwin Multiclip", "EAN 7891100304227"],
+    "vehicles": "Ford Novo Ka / Ka+ Sedan 1.0 TiVCT, 1.5 Sigma e 1.5 Dragon (2014–2021)",
+    "verdict": "Primeira Linha Segura",
+    "specs": [
+      { "label": "Lado motorista", "value": "22\" (550 mm)" },
+      { "label": "Lado passageiro", "value": "16\" (400 mm)" },
+      { "label": "Perfil", "value": "Slim Blade / Flat Blade" },
+      { "label": "Fixação", "value": "Encaixe específico c/ adaptador" }
+    ],
+    "analysis": "A Bosch Aerotwin é a referência em durabilidade de borracha e limpeza silenciosa. Para o dia a dia, a Dyna SD4 (linha Slim Blade) entrega excelente relação entre preço e desempenho.",
+    "tips": [
+      "Coloque uma toalha dobrada sobre o para-brisa ao retirar a palheta antiga para proteger o vidro.",
+      "Confirme qual adaptador corresponde ao encaixe específico do braço antes de forçar a trava.",
+      "Após instalar, limpe o vidro com água e detergente neutro para evitar trepidação.",
+      "Nunca acione as palhetas sobre o vidro seco ou cheio de poeira grossa."
+    ],
+    "offers": [
+      {
+        "id": "off-7",
+        "brand": "Dyna SD4 (Slim Blade)",
+        "category": "Primeira Linha",
+        "rating": 4,
+        "price": 67.26,
+        "marketplace": "Mercado Livre",
+        "item_id": "",
+        "url": "https://lista.mercadolivre.com.br/palheta-dyna-sd4-ford-ka",
+        "status": "active",
+        "price_updated_at": null
+      },
+      {
+        "id": "off-8",
+        "brand": "Bosch Aerotwin Multiclip",
+        "category": "Original",
+        "rating": 5,
+        "price": 211.51,
+        "marketplace": "Amazon",
+        "item_id": "",
+        "url": "https://www.amazon.com.br/s?k=palheta+bosch+aerotwin+ford+ka+22+16",
+        "status": "active",
+        "price_updated_at": null
+      },
+      {
+        "id": "off-9",
+        "brand": "Paralela Slim Universal",
+        "category": "Paralela",
+        "rating": 2,
+        "price": 32.9,
+        "marketplace": "Shopee",
+        "item_id": "",
+        "url": "https://shopee.com.br/search?keyword=par%20palheta%20ford%20ka%202015%2022%2016",
+        "status": "active",
+        "price_updated_at": null
+      }
+    ]
+  }
+]

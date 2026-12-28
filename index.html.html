@@ -1,0 +1,1678 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0F172A">
+  <meta name="description" content="GuiaAuto Peças — comparador técnico de autopeças originais e paralelas com consulta por código OEM, análise de qualidade e ofertas.">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>GuiaAuto Peças — Comparador Técnico &amp; Ofertas</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'ui-sans-serif', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace']
+          },
+          colors: {
+            navy: { DEFAULT: '#0F172A', 800: '#1E293B', 700: '#334155' },
+            action: { DEFAULT: '#EA580C', hover: '#C2410C', soft: '#FFF7ED', border: '#FDBA74' }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      color-scheme: light;
+    }
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      background-color: #F8FAFC;
+      color: #0F172A;
+      font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      -webkit-tap-highlight-color: transparent;
+    }
+    button, a, select, input, textarea, [data-open-part] {
+      touch-action: manipulation;
+    }
+    .code-oem {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      letter-spacing: 0.02em;
+    }
+    .card-surface {
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      transition: border-color 150ms ease, box-shadow 150ms ease, transform 150ms ease;
+    }
+    .card-interactive {
+      content-visibility: auto;
+      contain-intrinsic-size: 270px;
+      will-change: transform;
+    }
+    .card-interactive:hover {
+      border-color: #94A3B8;
+      box-shadow: 0 8px 24px -8px rgba(15, 23, 42, 0.10);
+      transform: translateY(-1px);
+    }
+    .card-interactive:active {
+      transform: translateY(0);
+    }
+    .subtle-grid-bg {
+      background-image:
+        linear-gradient(to right, rgba(226, 232, 240, 0.45) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(226, 232, 240, 0.45) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+    .line-clamp-3 {
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .toast-enter {
+      animation: toastSlide 200ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    @keyframes toastSlide {
+      from { opacity: 0; transform: translateY(10px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .fade-in {
+      animation: fadeIn 160ms ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .fade-in, .toast-enter { animation: none !important; }
+      .card-surface { transition: none !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top Header -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <button id="btnLogoHome" type="button" class="flex items-center gap-3 text-left group focus:outline-none">
+        <div class="w-9 h-9 rounded-lg bg-[#0F172A] flex items-center justify-center shrink-0 group-hover:bg-[#1E293B] transition-colors">
+          <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1.02 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+        </div>
+        <div class="leading-tight min-w-0">
+          <div class="text-base sm:text-lg font-extrabold tracking-tight text-[#0F172A] flex items-center gap-1.5">
+            GuiaAuto <span class="text-slate-500 font-semibold">Peças</span>
+          </div>
+          <div class="text-[11px] font-medium text-slate-500 tracking-wide uppercase">
+            Comparador Técnico &amp; Ofertas
+          </div>
+        </div>
+      </button>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="btnToggleAdmin" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium border border-slate-200 text-slate-600 hover:text-[#0F172A] hover:border-slate-300 hover:bg-slate-50 transition-colors whitespace-nowrap">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 20h9"></path>
+            <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+          </svg>
+          <span id="btnToggleAdminLabel">Painel Admin (Cadastrar)</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 w-full">
+
+    <!-- VIEW 1: CATALOG (VISITOR) -->
+    <section id="viewCatalog" class="fade-in">
+      <!-- Hero Search Band -->
+      <div class="bg-white border-b border-slate-200 subtle-grid-bg">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 py-8 sm:py-11 text-center">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-100 border border-slate-200 text-xs font-medium text-slate-600 mb-4">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#0F172A]"></span>
+            Consulta técnica por Código OEM, peça ou veículo
+          </div>
+          <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-[#0F172A] mb-3">
+            Compare peças originais e paralelas com critério técnico
+          </h1>
+          <p class="text-sm sm:text-base text-slate-600 max-w-2xl mx-auto mb-6">
+            Encontre o código OEM correto, entenda quais marcas entregam qualidade equivalente à original e compare ofertas nos principais marketplaces.
+          </p>
+
+          <!-- Prominent Central Search Bar -->
+          <div class="max-w-2xl mx-auto relative">
+            <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+              <svg class="w-5 h-5 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+            </div>
+            <input
+              id="searchInput"
+              type="search"
+              enterkeyhint="search"
+              autocomplete="off"
+              autocapitalize="off"
+              spellcheck="false"
+              placeholder='Ex.: BE8Z8100A, 8V5118D543AA, "tampa de radiador", "Ford Ka"...'
+              class="w-full h-12 sm:h-14 pl-12 pr-20 rounded-xl bg-white border border-slate-300 text-sm sm:text-base text-[#0F172A] placeholder:text-slate-400 shadow-sm focus:outline-none focus:ring-2 focus:ring-[#0F172A]/15 focus:border-[#0F172A] transition-all"
+            >
+            <button id="btnClearSearch" type="button" class="hidden absolute inset-y-0 right-2.5 my-auto h-9 px-3 rounded-lg text-xs font-medium text-slate-500 hover:text-[#0F172A] hover:bg-slate-100 transition-colors">
+              Limpar
+            </button>
+          </div>
+
+          <!-- Quick search chips -->
+          <div id="quickSearchChips" class="mt-3.5 flex flex-wrap items-center justify-center gap-2 text-xs">
+            <span class="text-slate-500">Sugestões:</span>
+            <button type="button" data-quick-search="BE8Z8100A" class="code-oem px-2.5 py-1 rounded-md bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 transition-colors">BE8Z8100A</button>
+            <button type="button" data-quick-search="filtro de cabine" class="px-2.5 py-1 rounded-md bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 transition-colors">Filtro de cabine</button>
+            <button type="button" data-quick-search="palheta" class="px-2.5 py-1 rounded-md bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 transition-colors">Palheta 22/16</button>
+            <button type="button" data-quick-search="Ford Ka" class="px-2.5 py-1 rounded-md bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 transition-colors">Ford Ka</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filter & Sort Bar + Catalog Grid -->
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-7">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+          <div id="categoryFilters" class="flex flex-wrap items-center gap-1.5"></div>
+          <div class="flex items-center justify-between sm:justify-end gap-3">
+            <span id="catalogCount" class="text-xs font-medium text-slate-500">0 peças</span>
+            <select id="catalogSort" aria-label="Ordenar peças" class="text-xs sm:text-sm bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 text-slate-700 focus:outline-none focus:border-[#0F172A]">
+              <option value="relevance">Ordenar: Relevância</option>
+              <option value="lowestPrice">Menor preço</option>
+              <option value="nameAsc">Nome (A–Z)</option>
+              <option value="bestRating">Melhor nota técnica</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="catalogGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+
+        <div id="catalogEmpty" class="hidden card-surface rounded-xl p-10 text-center max-w-lg mx-auto mt-4">
+          <div class="w-12 h-12 rounded-full bg-slate-100 flex items-center justify-center mx-auto mb-3 text-slate-500">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+          </div>
+          <h3 class="text-base font-bold text-[#0F172A] mb-1">Nenhuma peça encontrada</h3>
+          <p class="text-sm text-slate-600 mb-5">
+            Não encontramos registros para o termo buscado. Tente outro código OEM (com ou sem hífens), veículo ou cadastre uma nova peça.
+          </p>
+          <div class="flex flex-wrap justify-center gap-2.5">
+            <button id="btnResetFilters" type="button" class="px-4 py-2 rounded-lg text-sm font-medium border border-slate-300 text-slate-700 hover:bg-slate-50 transition-colors">
+              Mostrar todas as peças
+            </button>
+            <button id="btnEmptyAddNew" type="button" class="px-4 py-2 rounded-lg text-sm font-semibold bg-[#0F172A] text-white hover:bg-[#1E293B] transition-colors">
+              Cadastrar no Admin
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: PART TECHNICAL DETAIL -->
+    <section id="viewDetail" class="hidden fade-in max-w-6xl mx-auto px-4 sm:px-6 py-7">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+        <button id="btnBackToCatalog" type="button" class="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 hover:text-[#0F172A] transition-colors">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+          </svg>
+          Voltar ao catálogo
+        </button>
+        <button id="btnEditCurrentPart" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-200 bg-white text-slate-600 hover:text-[#0F172A] hover:border-slate-300 transition-colors">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 20h9"></path>
+            <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+          </svg>
+          Editar esta peça
+        </button>
+      </div>
+
+      <div id="detailContent" class="space-y-6"></div>
+    </section>
+
+    <!-- VIEW 3: ADMIN PANEL -->
+    <section id="viewAdmin" class="hidden fade-in max-w-6xl mx-auto px-4 sm:px-6 py-7">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+        <div>
+          <h1 class="text-2xl font-extrabold text-[#0F172A] tracking-tight">Painel de Gerenciamento</h1>
+          <p class="text-sm text-slate-600">Cadastre peças, códigos OEM, análises técnicas e links de afiliado. Tudo fica salvo localmente no seu navegador.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="btnExportJson" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs sm:text-sm font-medium bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 transition-colors">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            Exportar JSON
+          </button>
+          <label class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs sm:text-sm font-medium bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 transition-colors cursor-pointer">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="17 8 12 3 7 8"></polyline>
+              <line x1="12" y1="3" x2="12" y2="15"></line>
+            </svg>
+            Importar JSON
+            <input id="inputImportJson" type="file" accept=".json,application/json" class="hidden">
+          </label>
+          <button id="btnRestoreDefaults" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs sm:text-sm font-medium bg-white border border-slate-200 text-slate-500 hover:text-slate-800 hover:bg-slate-50 transition-colors">
+            Restaurar Exemplos
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Form Column -->
+        <div class="lg:col-span-7 card-surface rounded-xl p-5 sm:p-6">
+          <div class="flex items-center justify-between gap-2 pb-4 mb-5 border-b border-slate-200">
+            <h2 id="adminFormTitle" class="text-lg font-bold text-[#0F172A]">Cadastrar Nova Peça</h2>
+            <button id="btnAdminNewReset" type="button" class="hidden text-xs font-medium text-slate-500 hover:text-[#0F172A] underline">
+              Cancelar edição
+            </button>
+          </div>
+
+          <form id="partForm" class="space-y-4">
+            <input type="hidden" id="fieldId">
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div class="sm:col-span-2">
+                <label for="fieldName" class="block text-xs font-semibold text-slate-700 mb-1">Nome da Peça *</label>
+                <input id="fieldName" required type="text" placeholder="Ex.: Tampa do Reservatório de Expansão" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:border-[#0F172A] focus:ring-2 focus:ring-[#0F172A]/10">
+              </div>
+              <div>
+                <label for="fieldCategory" class="block text-xs font-semibold text-slate-700 mb-1">Categoria *</label>
+                <select id="fieldCategory" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white focus:outline-none focus:border-[#0F172A]">
+                  <option value="Arrefecimento">Arrefecimento</option>
+                  <option value="Filtragem">Filtragem</option>
+                  <option value="Visibilidade">Visibilidade</option>
+                  <option value="Motor">Motor</option>
+                  <option value="Freios">Freios</option>
+                  <option value="Suspensão">Suspensão</option>
+                  <option value="Ignição &amp; Elétrica">Ignição &amp; Elétrica</option>
+                  <option value="Outros">Outros</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="fieldOem" class="block text-xs font-semibold text-slate-700 mb-1">Código OEM Original *</label>
+                <input id="fieldOem" required type="text" placeholder="Ex.: BE8Z-8100-A" class="code-oem w-full px-3 py-2 rounded-lg border border-slate-300 text-sm uppercase focus:outline-none focus:border-[#0F172A] focus:ring-2 focus:ring-[#0F172A]/10">
+              </div>
+              <div>
+                <label for="fieldVerdict" class="block text-xs font-semibold text-slate-700 mb-1">Selo de Veredito Técnico</label>
+                <select id="fieldVerdict" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white focus:outline-none focus:border-[#0F172A]">
+                  <option value="Priorize Original">Priorize Original</option>
+                  <option value="Primeira Linha Segura">Primeira Linha Segura</option>
+                  <option value="Melhor Custo-Benefício">Melhor Custo-Benefício</option>
+                  <option value="Atenção à Aplicação">Atenção à Aplicação</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label for="fieldEquivalents" class="block text-xs font-semibold text-slate-700 mb-1">Códigos Similares / Equivalentes (separados por vírgula)</label>
+              <input id="fieldEquivalents" type="text" placeholder="Ex.: DG9Z-8100-A, TC6551, BC4006, 25179-5" class="code-oem w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:border-[#0F172A] focus:ring-2 focus:ring-[#0F172A]/10">
+            </div>
+
+            <div>
+              <label for="fieldVehicles" class="block text-xs font-semibold text-slate-700 mb-1">Veículos e Motores Compatíveis *</label>
+              <textarea id="fieldVehicles" required rows="2" placeholder="Ex.: Ford Novo Ka 1.0 12V TiVCT (2014–2021), Novo Ka 1.5 16V Sigma (2014–2018)..." class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:border-[#0F172A] focus:ring-2 focus:ring-[#0F172A]/10"></textarea>
+            </div>
+
+            <div>
+              <label for="fieldSpecs" class="block text-xs font-semibold text-slate-700 mb-1">Especificações Críticas (uma por linha no formato <span class="code-oem font-normal">Rótulo: Valor</span>)</label>
+              <textarea id="fieldSpecs" rows="2" placeholder="Pressão de alívio: 145 kPa / 21 PSI (~1,45 bar)&#10;Vedação: Anel O-ring em borracha nitrílica" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:border-[#0F172A] focus:ring-2 focus:ring-[#0F172A]/10"></textarea>
+            </div>
+
+            <div>
+              <label for="fieldAnalysis" class="block text-xs font-semibold text-slate-700 mb-1">Análise Técnica de Qualidade *</label>
+              <textarea id="fieldAnalysis" required rows="4" placeholder="Explique quais marcas paralelas têm qualidade equivalente à original, quais evitar e os pontos críticos..." class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:border-[#0F172A] focus:ring-2 focus:ring-[#0F172A]/10"></textarea>
+            </div>
+
+            <div>
+              <label for="fieldTips" class="block text-xs font-semibold text-slate-700 mb-1">Dicas de Instalação e Segurança (uma dica por linha)</label>
+              <textarea id="fieldTips" rows="3" placeholder="Aguarde o motor esfriar completamente antes de abrir o reservatório.&#10;Verifique o estado do anel O-ring e da rosca." class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:border-[#0F172A] focus:ring-2 focus:ring-[#0F172A]/10"></textarea>
+            </div>
+
+            <!-- Dynamic Offers Manager -->
+            <div class="pt-4 border-t border-slate-200">
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <div>
+                  <h3 class="text-sm font-bold text-[#0F172A]">Ofertas e Links de Afiliado</h3>
+                  <p class="text-xs text-slate-500">Vincule várias marcas e lojas para comparação direta.</p>
+                </div>
+                <button id="btnAddOfferRow" type="button" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#0F172A] text-white hover:bg-[#1E293B] transition-colors shrink-0">
+                  + Adicionar Oferta
+                </button>
+              </div>
+              <div id="offerRowsContainer" class="space-y-3"></div>
+            </div>
+
+            <div class="pt-4 border-t border-slate-200 flex flex-wrap items-center justify-end gap-2.5">
+              <button id="btnFormCancel" type="button" class="px-4 py-2 rounded-lg text-sm font-medium border border-slate-300 text-slate-700 hover:bg-slate-50 transition-colors">
+                Limpar Formulário
+              </button>
+              <button id="btnFormSubmit" type="submit" class="px-5 py-2 rounded-lg text-sm font-semibold bg-[#EA580C] text-white hover:bg-[#C2410C] transition-colors shadow-sm">
+                Salvar Peça no Catálogo
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Registered Parts List Column -->
+        <div class="lg:col-span-5 card-surface rounded-xl p-5 sm:p-6">
+          <div class="flex items-center justify-between gap-2 pb-4 mb-4 border-b border-slate-200">
+            <h2 class="text-base font-bold text-[#0F172A]">Peças Cadastradas</h2>
+            <span id="adminTotalCount" class="code-oem text-xs font-semibold px-2 py-0.5 rounded bg-slate-100 text-slate-700 border border-slate-200">0</span>
+          </div>
+          <div id="adminPartsList" class="space-y-3"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="mt-12 border-t border-slate-200 bg-white">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <div>
+        <strong class="text-[#0F172A]">GuiaAuto Peças</strong> — Comparador técnico independente com consulta por código OEM.
+      </div>
+      <div>
+        Preços exibidos são referenciais e podem variar conforme lojista e frete. Dados salvos localmente via <span class="code-oem">localStorage</span>.
+      </div>
+    </div>
+  </footer>
+
+  <!-- In-page Confirmation Modal -->
+  <div id="confirmModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-[2px]" role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle">
+    <div class="bg-white rounded-xl border border-slate-200 shadow-xl max-w-md w-full p-6 fade-in">
+      <div class="flex items-start gap-3 mb-4">
+        <div class="w-9 h-9 rounded-full bg-orange-50 border border-orange-200 flex items-center justify-center text-[#EA580C] shrink-0">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+            <line x1="12" y1="9" x2="12" y2="13"></line>
+            <line x1="12" y1="17" x2="12.01" y2="17"></line>
+          </svg>
+        </div>
+        <div>
+          <h3 id="confirmModalTitle" class="text-base font-bold text-[#0F172A]">Confirmar ação</h3>
+          <p id="confirmModalMessage" class="text-sm text-slate-600 mt-1"></p>
+        </div>
+      </div>
+      <div class="flex justify-end gap-2">
+        <button id="btnModalCancel" type="button" class="px-4 py-2 rounded-lg text-sm font-medium border border-slate-300 text-slate-700 hover:bg-slate-50 transition-colors">
+          Cancelar
+        </button>
+        <button id="btnModalConfirm" type="button" class="px-4 py-2 rounded-lg text-sm font-semibold bg-[#EA580C] text-white hover:bg-[#C2410C] transition-colors">
+          Confirmar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 pointer-events-none" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_KEY = 'guiaauto_pecas_db_v2';
+      const FILTER_CATS = ['Todas', 'Original', 'Primeira Linha', 'Paralela'];
+      const BRL_FORMATTER = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
+
+      const ICONS = {
+        shield: '<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>',
+        chevronRight: '<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>',
+        checkSquare: '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"></path><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>',
+        external: '<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>',
+        alert: '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>',
+        trash: '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path><path d="M10 11v6"></path><path d="M14 11v6"></path></svg>',
+        starFilled: '<svg class="w-3.5 h-3.5 text-amber-500" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.957a1 1 0 00.95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.368 2.448a1 1 0 00-.364 1.118l1.286 3.957c.3.921-.755 1.688-1.54 1.118l-3.368-2.448a1 1 0 00-1.175 0l-3.368 2.448c-.784.57-1.838-.197-1.539-1.118l1.286-3.957a1 1 0 00-.364-1.118L2.063 9.384c-.783-.57-.38-1.81.588-1.81h4.162a1 1 0 00.95-.69l1.286-3.957z"/></svg>',
+        starEmpty: '<svg class="w-3.5 h-3.5 text-slate-200" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.957a1 1 0 00.95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.368 2.448a1 1 0 00-.364 1.118l1.286 3.957c.3.921-.755 1.688-1.54 1.118l-3.368-2.448a1 1 0 00-1.175 0l-3.368 2.448c-.784.57-1.838-.197-1.539-1.118l1.286-3.957a1 1 0 00-.364-1.118L2.063 9.384c-.783-.57-.38-1.81.588-1.81h4.162a1 1 0 00.95-.69l1.286-3.957z"/></svg>'
+      };
+
+      const STARS_CACHE = Array.from({ length: 6 }, (_, r) => {
+        const clamped = Math.max(1, Math.min(5, r || 1));
+        const stars = ICONS.starFilled.repeat(clamped) + ICONS.starEmpty.repeat(5 - clamped);
+        return `<div class="inline-flex items-center gap-0.5" title="Nota ${clamped} de 5">${stars}<span class="ml-1.5 code-oem text-xs font-semibold text-slate-700">${clamped}/5</span></div>`;
+      });
+
+      const DEFAULT_PARTS = [
+        {
+          id: 'part-98ku-8k218-aa',
+          name: 'Reservatório de Água + Tampa Original (2 Bicos)',
+          category: 'Arrefecimento',
+          oem: '98KU-8K218-AA',
+          equivalents: ['7S55-8100-AA', '96FB-8K218-BG', 'Gonel G-1107', 'Flório 12409', 'MG1904', 'TR5055'],
+          vehicles: 'Ford Ka 1.0 8V Endura (1997–1999) e Ford Ka 1.0 / 1.6 Zetec Rocam (1999–2013) — configuração 2 saídas/bicos',
+          verdict: 'Priorize Original',
+          specs: [
+            { label: 'Configuração', value: '2 Bicos (saídas de mangueira)' },
+            { label: 'OEM Tampa', value: '7S55-8100-AA (Original Ford)' },
+            { label: 'Material', value: 'Polímero de alta resistência térmica' },
+            { label: 'Atenção', value: 'Não serve no Novo Ka 1.0/1.5 (2014+)' }
+          ],
+          analysis: 'Nos motores Endura e Zetec Rocam (Ka 1997 a 2013), o reservatório resseca com o tempo devido aos ciclos térmicos e pode microtrincar no bocal ou na base. Priorizar o kit com tampa original Ford (código 7S55-8100-AA) garante vedação confiável e encaixe exato da válvula. Como alternativas de primeira linha para o reservatório, Gonel (G-1107), Flório (12409) e MG (MG1904) têm bom histórico de encaixe; apenas confira sempre a especificação de pressão da tampa instalada.',
+          tips: [
+            'Aguarde o motor esfriar completamente antes de desconectar mangueiras ou abrir a tampa do reservatório.',
+            'Confirme antes da compra se o seu reservatório atual possui 2 bicos/saídas (padrão Ka 97–13) ou 3 saídas (algumas versões Zetec).',
+            'Aproveite a troca para inspecionar as abraçadeiras e as mangueiras de retorno — substitua se estiverem ressecadas.',
+            'Após montar, faça a sangria do sistema e utilize aditivo na proporção recomendada com água desmineralizada.'
+          ],
+          offers: [
+            { id: 'off-ml-ka97', brand: 'Kit Original Ford (c/ Tampa)', category: 'Original', rating: 5, price: 0, marketplace: 'Mercado Livre', url: 'https://meli.la/1GxCvrY' },
+            { id: 'off-sh-ka97', brand: 'Espaço reservado (Shopee)', category: 'Primeira Linha', rating: 4, price: 0, marketplace: 'Shopee', url: '' },
+            { id: 'off-az-ka97', brand: 'Espaço reservado (Amazon)', category: 'Primeira Linha', rating: 4, price: 0, marketplace: 'Amazon', url: '' }
+          ]
+        },
+        {
+          id: 'part-be8z-8100-a',
+          name: 'Tampa do Reservatório de Expansão do Radiador',
+          category: 'Arrefecimento',
+          oem: 'BE8Z-8100-A',
+          equivalents: ['DG9Z-8100-A', 'DG93-8101-AA', 'TC6551', 'BC4006', '25179-5'],
+          vehicles: 'Ford Novo Ka 1.0 12V TiVCT (2014–2021), Novo Ka 1.5 16V Sigma (2014–2018), New Fiesta 1.5/1.6 16V Sigma (2010–2019), Nova EcoSport 1.6/2.0 (2012–2017)',
+          verdict: 'Priorize Original',
+          specs: [
+            { label: 'Pressão de alívio', value: '145 kPa / 21 PSI (~1,45 bar)' },
+            { label: 'Código revisado', value: 'DG9Z-8100-A (Ford Motorcraft)' },
+            { label: 'Tipo de válvula', value: 'Valvulada com vedação O-ring' },
+            { label: 'Restrição', value: 'Conferir código no motor 1.5 Dragon' }
+          ],
+          analysis: 'A tampa do reservatório atua como válvula de segurança do sistema de arrefecimento: se ela abrir antes da hora, o aditivo evapora e ferve; se travar fechada, pode trincar o reservatório ou estourar mangueiras. A versão Original Ford Motorcraft (código revisado DG9Z-8100-A) é a escolha mais confiável pela calibração exata em 145 kPa (21 PSI). Como alternativa de primeira linha, a Jahu (25179-5) entrega boa vedação por menos da metade do preço. Evite tampas paralelas sem marca ou abaixo de R$ 25, pois frequentemente apresentam molas descalibradas e O-ring que resseca em poucos meses.',
+          tips: [
+            'Aguarde o motor esfriar completamente antes de retirar a tampa antiga para evitar queimaduras graves por vapor pressurizado.',
+            'Compare o anel O-ring e a altura da válvula interna da peça nova com a original antes de rosquear.',
+            'Limpe o bocal do reservatório com pano úmido para remover resíduos de aditivo cristalizado que impedem a vedação.',
+            'Aperte até ouvir ou sentir o batente de encaixe firme — não force além do fim de curso para não danificar a rosca plástica.',
+            'Após a troca, rode alguns minutos com o motor aquecido e verifique se há vazamento ou assobio pela tampa.'
+          ],
+          offers: [
+            { id: 'off-1', brand: 'Ford Motorcraft', category: 'Original', rating: 5, price: 79.90, marketplace: 'Mercado Livre', url: 'https://lista.mercadolivre.com.br/tampa-reservatorio-DG9Z8100A-BE8Z8100A' },
+            { id: 'off-2', brand: 'Jahu (25179-5)', category: 'Primeira Linha', rating: 4, price: 34.90, marketplace: 'Amazon', url: 'https://www.amazon.com.br/s?k=tampa+reservatorio+ford+ka+DG9Z8100A' },
+            { id: 'off-3', brand: 'Paralela Genérica', category: 'Paralela', rating: 2, price: 19.90, marketplace: 'Shopee', url: 'https://shopee.com.br/search?keyword=tampa%20reservatorio%20ford%20ka%20BE8Z8100A' }
+          ]
+        },
+        {
+          id: 'part-8v51-18d543-aa',
+          name: 'Filtro de Cabine (Ar-Condicionado)',
+          category: 'Filtragem',
+          oem: '8V51-18D543-AA',
+          equivalents: ['TECFIL ACP205', 'WEGA AKX-35347F', 'MANN-FILTER CU 2436'],
+          vehicles: 'Ford Novo Ka 1.0 12V TiVCT e 1.5 16V Sigma (2015–2021), Ka+ Sedan (2015–2019), New Fiesta 1.5/1.6 16V, EcoSport 1.5/1.6/2.0 (2012–2021)',
+          verdict: 'Melhor Custo-Benefício',
+          specs: [
+            { label: 'Comprimento ref.', value: '19 cm' },
+            { label: 'Estrutura', value: 'Flexível (encaixe lateral)' },
+            { label: 'Elemento filtrante', value: 'Particulado (poeira e pólen)' },
+            { label: 'Intervalo de troca', value: '10.000 km ou 6 meses' }
+          ],
+          analysis: 'No filtro de cabine, não há necessidade de pagar caro na concessionária: marcas de reposição de primeira linha como Tecfil (ACP205), Wega (AKX-35347F) e Mann-Filter (CU 2436) atendem perfeitamente às dimensões e à vedação da caixa de ar do Novo Ka e New Fiesta. A Tecfil costuma oferecer o melhor custo-benefício para trocas frequentes em uso urbano. Evite apenas filtros extremamente finos e sem dobras bem definidas, que reduzem a área útil de filtragem e deixam poeira passar para o evaporador.',
+          tips: [
+            'Observe a seta de fluxo de ar ("AIR FLOW") impressa na lateral do filtro antes de encaixá-lo no alojamento.',
+            'Aproveite a abertura do compartimento (lado do passageiro) para aspirar folhas secas e poeira acumulada.',
+            'Não dobre excessivamente a moldura ao inserir: encaixe primeiro uma extremidade com cuidado para não rasgar o papel filtrante.',
+            'Se houver odor de mofo ao ligar o ar-condicionado, troque o filtro antes de aplicar higienizador na caixa evaporadora.'
+          ],
+          offers: [
+            { id: 'off-4', brand: 'Tecfil (ACP205)', category: 'Primeira Linha', rating: 4, price: 12.53, marketplace: 'Mercado Livre', url: 'https://lista.mercadolivre.com.br/filtro-cabine-tecfil-acp205' },
+            { id: 'off-5', brand: 'Wega (AKX-35347F)', category: 'Primeira Linha', rating: 4, price: 24.75, marketplace: 'Shopee', url: 'https://shopee.com.br/search?keyword=filtro%20cabine%20wega%20AKX35347F' },
+            { id: 'off-6', brand: 'Mann-Filter (CU 2436)', category: 'Original', rating: 5, price: 39.90, marketplace: 'Amazon', url: 'https://www.amazon.com.br/s?k=mann+filter+CU2436+ford+ka' }
+          ]
+        },
+        {
+          id: 'part-e3b5-17528-ab',
+          name: 'Par de Palhetas Limpadoras de Para-brisa (Dianteiras)',
+          category: 'Visibilidade',
+          oem: 'E3B5-17528-AB',
+          equivalents: ['Dyna SD4', 'Bosch Aerotwin Multiclip', 'EAN 7891100304227'],
+          vehicles: 'Ford Novo Ka / Ka+ Sedan 1.0 TiVCT, 1.5 Sigma e 1.5 Dragon (2014–2021)',
+          verdict: 'Primeira Linha Segura',
+          specs: [
+            { label: 'Lado motorista', value: '22" (550 mm)' },
+            { label: 'Lado passageiro', value: '16" (400 mm)' },
+            { label: 'Perfil', value: 'Slim Blade / Flat Blade' },
+            { label: 'Fixação', value: 'Encaixe específico c/ adaptador' }
+          ],
+          analysis: 'A Bosch Aerotwin é a referência absoluta em durabilidade de borracha e limpeza silenciosa em chuva forte, mas custa bem mais que as concorrentes. Para o dia a dia, a Dyna SD4 (linha Slim Blade) entrega excelente relação entre preço e desempenho, já com adaptadores inclusos na embalagem e encaixe firme no braço do Novo Ka. Palhetas paralelas universais muito baratas costumam trepidar, riscar o vidro ou soltar a borracha após poucos meses de exposição ao sol.',
+          tips: [
+            'Coloque uma toalha dobrada sobre o para-brisa ao retirar a palheta antiga: se o braço metálico escapar e bater no vidro, pode trincá-lo.',
+            'Confirme qual adaptador corresponde ao encaixe específico do braço antes de forçar a trava.',
+            'Após instalar, limpe o vidro com água e detergente neutro ou álcool isopropílico para remover gordura e resíduos que causam trepidação.',
+            'Nunca acione as palhetas sobre o vidro seco ou cheio de poeira grossa, para preservar o fio da borracha.'
+          ],
+          offers: [
+            { id: 'off-7', brand: 'Dyna SD4 (Slim Blade)', category: 'Primeira Linha', rating: 4, price: 67.26, marketplace: 'Mercado Livre', url: 'https://lista.mercadolivre.com.br/palheta-dyna-sd4-ford-ka' },
+            { id: 'off-8', brand: 'Bosch Aerotwin Multiclip', category: 'Original', rating: 5, price: 211.51, marketplace: 'Amazon', url: 'https://www.amazon.com.br/s?k=palheta+bosch+aerotwin+ford+ka+22+16' },
+            { id: 'off-9', brand: 'Paralela Slim Universal', category: 'Paralela', rating: 2, price: 32.90, marketplace: 'Shopee', url: 'https://shopee.com.br/search?keyword=par%20palheta%20ford%20ka%202015%2022%2016' }
+          ]
+        }
+      ];
+
+      // Cache static DOM elements once
+      const el = {
+        btnLogoHome: document.getElementById('btnLogoHome'),
+        btnToggleAdmin: document.getElementById('btnToggleAdmin'),
+        btnToggleAdminLabel: document.getElementById('btnToggleAdminLabel'),
+        viewCatalog: document.getElementById('viewCatalog'),
+        viewDetail: document.getElementById('viewDetail'),
+        viewAdmin: document.getElementById('viewAdmin'),
+        searchInput: document.getElementById('searchInput'),
+        btnClearSearch: document.getElementById('btnClearSearch'),
+        quickSearchChips: document.getElementById('quickSearchChips'),
+        categoryFilters: document.getElementById('categoryFilters'),
+        catalogCount: document.getElementById('catalogCount'),
+        catalogSort: document.getElementById('catalogSort'),
+        catalogGrid: document.getElementById('catalogGrid'),
+        catalogEmpty: document.getElementById('catalogEmpty'),
+        btnResetFilters: document.getElementById('btnResetFilters'),
+        btnEmptyAddNew: document.getElementById('btnEmptyAddNew'),
+        btnBackToCatalog: document.getElementById('btnBackToCatalog'),
+        btnEditCurrentPart: document.getElementById('btnEditCurrentPart'),
+        detailContent: document.getElementById('detailContent'),
+        adminFormTitle: document.getElementById('adminFormTitle'),
+        btnAdminNewReset: document.getElementById('btnAdminNewReset'),
+        partForm: document.getElementById('partForm'),
+        fieldId: document.getElementById('fieldId'),
+        fieldName: document.getElementById('fieldName'),
+        fieldCategory: document.getElementById('fieldCategory'),
+        fieldOem: document.getElementById('fieldOem'),
+        fieldVerdict: document.getElementById('fieldVerdict'),
+        fieldEquivalents: document.getElementById('fieldEquivalents'),
+        fieldVehicles: document.getElementById('fieldVehicles'),
+        fieldSpecs: document.getElementById('fieldSpecs'),
+        fieldAnalysis: document.getElementById('fieldAnalysis'),
+        fieldTips: document.getElementById('fieldTips'),
+        btnAddOfferRow: document.getElementById('btnAddOfferRow'),
+        offerRowsContainer: document.getElementById('offerRowsContainer'),
+        btnFormCancel: document.getElementById('btnFormCancel'),
+        btnFormSubmit: document.getElementById('btnFormSubmit'),
+        btnExportJson: document.getElementById('btnExportJson'),
+        inputImportJson: document.getElementById('inputImportJson'),
+        btnRestoreDefaults: document.getElementById('btnRestoreDefaults'),
+        adminTotalCount: document.getElementById('adminTotalCount'),
+        adminPartsList: document.getElementById('adminPartsList'),
+        confirmModal: document.getElementById('confirmModal'),
+        confirmModalTitle: document.getElementById('confirmModalTitle'),
+        confirmModalMessage: document.getElementById('confirmModalMessage'),
+        btnModalCancel: document.getElementById('btnModalCancel'),
+        btnModalConfirm: document.getElementById('btnModalConfirm'),
+        toastContainer: document.getElementById('toastContainer')
+      };
+
+      const state = {
+        parts: [],
+        index: new Map(), // partId -> precomputed search & metric metadata
+        view: 'catalog',
+        selectedPartId: null,
+        editingPartId: null,
+        searchQuery: '',
+        selectedCategory: 'Todas',
+        catalogSort: 'relevance',
+        detailOfferFilter: 'Todas',
+        detailOfferSort: 'priceAsc',
+        pendingConfirmAction: null
+      };
+
+      let searchDebounceTimer = null;
+      let renderRafId = null;
+
+      // Utility helpers
+      function escapeHtml(value) {
+        return String(value ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function normalizeText(str) {
+        return String(str ?? '')
+          .toLowerCase()
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '');
+      }
+
+      function normalizeCode(str) {
+        return normalizeText(str).replace(/[^a-z0-9]/g, '');
+      }
+
+      function formatBRL(val) {
+        const num = Number(val);
+        return (Number.isFinite(num) && num > 0) ? BRL_FORMATTER.format(num) : 'Consulte';
+      }
+
+      function safeHttpUrl(url) {
+        const raw = String(url ?? '').trim();
+        if (!raw) return '#';
+        if (/^https?:\/\//i.test(raw)) return raw;
+        return 'https://' + raw.replace(/^\/+/, '');
+      }
+
+      // Normalize and sanitize part records (used on load and JSON import)
+      function sanitizePart(raw, fallbackIdx) {
+        if (!raw || typeof raw !== 'object') return null;
+        const name = String(raw.name ?? '').trim();
+        const oem = String(raw.oem ?? '').trim().toUpperCase();
+        if (!name || !oem) return null;
+
+        const equivalents = Array.isArray(raw.equivalents)
+          ? raw.equivalents.map(e => String(e ?? '').trim()).filter(Boolean)
+          : [];
+        const specs = Array.isArray(raw.specs)
+          ? raw.specs.map(s => ({ label: String(s?.label ?? 'Detalhe').trim(), value: String(s?.value ?? '').trim() })).filter(s => s.value)
+          : [];
+        const tips = Array.isArray(raw.tips)
+          ? raw.tips.map(t => String(t ?? '').trim()).filter(Boolean)
+          : [];
+        const offers = Array.isArray(raw.offers)
+          ? raw.offers.map((o, i) => ({
+              id: String(o?.id || `off-${Date.now()}-${fallbackIdx}-${i}`),
+              brand: String(o?.brand ?? '').trim(),
+              category: ['Original', 'Primeira Linha', 'Paralela'].includes(o?.category) ? o.category : 'Paralela',
+              rating: Math.max(1, Math.min(5, Math.round(Number(o?.rating) || 3))),
+              price: Number(o?.price) > 0 ? Number(o.price) : 0,
+              marketplace: String(o?.marketplace ?? 'Mercado Livre').trim(),
+              url: String(o?.url ?? '').trim()
+            })).filter(o => o.brand)
+          : [];
+
+        return {
+          id: String(raw.id || `part-${Date.now()}-${fallbackIdx}`),
+          name,
+          category: String(raw.category || 'Outros').trim(),
+          oem,
+          equivalents,
+          vehicles: String(raw.vehicles ?? '').trim(),
+          verdict: String(raw.verdict || 'Primeira Linha Segura').trim(),
+          specs,
+          analysis: String(raw.analysis ?? '').trim(),
+          tips,
+          offers
+        };
+      }
+
+      // Precompute normalized search index & aggregate metrics once per mutation
+      function rebuildSearchIndex() {
+        const map = new Map();
+        for (let i = 0; i < state.parts.length; i++) {
+          const p = state.parts[i];
+          let lowestPrice = Infinity;
+          let maxRating = 0;
+          const brands = [];
+          const offers = p.offers || [];
+
+          for (let j = 0; j < offers.length; j++) {
+            const o = offers[j];
+            const pr = Number(o.price);
+            const rt = Number(o.rating);
+            if (Number.isFinite(pr) && pr > 0 && pr < lowestPrice) lowestPrice = pr;
+            if (Number.isFinite(rt) && rt > maxRating) maxRating = rt;
+            if (o.brand) brands.push(o.brand);
+          }
+
+          map.set(p.id, {
+            lowestPrice: lowestPrice === Infinity ? null : lowestPrice,
+            maxRating,
+            oemNorm: normalizeCode(p.oem),
+            equivsNorm: (p.equivalents || []).map(normalizeCode),
+            searchText: normalizeText([
+              p.name,
+              p.category,
+              p.vehicles,
+              p.oem,
+              (p.equivalents || []).join(' '),
+              p.analysis,
+              brands.join(' ')
+            ].join(' '))
+          });
+        }
+        state.index = map;
+      }
+
+      function getMeta(partId) {
+        return state.index.get(partId) || { lowestPrice: null, maxRating: 0, oemNorm: '', equivsNorm: [], searchText: '' };
+      }
+
+      // Storage helpers (wrapped in try/catch for sandbox safety)
+      function loadPartsFromStorage() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed)) {
+              const clean = parsed.map(sanitizePart).filter(Boolean);
+              if (clean.length > 0) return clean;
+            }
+          }
+        } catch (err) {
+          // Ignore storage access errors and fall back to defaults
+        }
+        return JSON.parse(JSON.stringify(DEFAULT_PARTS));
+      }
+
+      function savePartsToStorage() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state.parts));
+        } catch (err) {
+          showToast('Aviso: não foi possível salvar no navegador (modo restrito ou limite cheio).', 'warn');
+        }
+      }
+
+      function copyToClipboard(text, triggerBtn) {
+        const str = String(text ?? '').trim();
+        if (!str) return;
+
+        const done = () => {
+          showToast('Código copiado: ' + str, 'success');
+          if (triggerBtn) {
+            const origHtml = triggerBtn.dataset.origHtml || triggerBtn.innerHTML;
+            triggerBtn.dataset.origHtml = origHtml;
+            triggerBtn.innerHTML = '<span class="inline-flex items-center gap-1 text-emerald-700">✓ Copiado</span>';
+            clearTimeout(triggerBtn._copyTimer);
+            triggerBtn._copyTimer = setTimeout(() => {
+              triggerBtn.innerHTML = origHtml;
+            }, 1400);
+          }
+        };
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(str).then(done).catch(() => fallbackCopy(str, done));
+        } else {
+          fallbackCopy(str, done);
+        }
+      }
+
+      function fallbackCopy(str, cb) {
+        const ta = document.createElement('textarea');
+        ta.value = str;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          cb();
+        } catch (err) {
+          showToast('Não foi possível copiar automaticamente.', 'warn');
+        }
+        document.body.removeChild(ta);
+      }
+
+      function showToast(message, type) {
+        const toast = document.createElement('div');
+        const borderClass = type === 'warn'
+          ? 'border-orange-300 bg-orange-50 text-orange-900'
+          : 'border-slate-200 bg-[#0F172A] text-white';
+        toast.className = `toast-enter pointer-events-auto px-4 py-2.5 rounded-lg border shadow-lg text-xs sm:text-sm font-medium flex items-center gap-2 ${borderClass}`;
+        toast.textContent = message;
+        el.toastContainer.appendChild(toast);
+        setTimeout(() => {
+          toast.style.opacity = '0';
+          toast.style.transition = 'opacity 180ms ease';
+          setTimeout(() => toast.remove(), 200);
+        }, 2300);
+      }
+
+      function openConfirmModal(title, message, onConfirm) {
+        el.confirmModalTitle.textContent = title;
+        el.confirmModalMessage.textContent = message;
+        state.pendingConfirmAction = onConfirm;
+        el.confirmModal.classList.remove('hidden');
+        el.btnModalConfirm.focus();
+      }
+
+      function closeConfirmModal() {
+        state.pendingConfirmAction = null;
+        el.confirmModal.classList.add('hidden');
+      }
+
+      function verdictBadgeClass(verdict) {
+        const v = normalizeText(verdict);
+        if (v.includes('original')) return 'bg-orange-50 text-[#C2410C] border-orange-200';
+        if (v.includes('custo') || v.includes('segura')) return 'bg-emerald-50 text-emerald-800 border-emerald-200';
+        return 'bg-amber-50 text-amber-800 border-amber-200';
+      }
+
+      function offerCategoryBadge(cat) {
+        if (cat === 'Original') {
+          return '<span class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-semibold bg-[#0F172A] text-white whitespace-nowrap">Original</span>';
+        }
+        if (cat === 'Primeira Linha') {
+          return '<span class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200 whitespace-nowrap">Primeira Linha</span>';
+        }
+        return '<span class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-semibold bg-slate-100 text-slate-700 border border-slate-200 whitespace-nowrap">Paralela</span>';
+      }
+
+      function renderStars(rating) {
+        const r = Math.max(1, Math.min(5, Math.round(Number(rating) || 1)));
+        return STARS_CACHE[r];
+      }
+
+      // Fast filtering using precomputed index
+      function getFilteredParts() {
+        const q = state.searchQuery.trim();
+        const qNorm = q ? normalizeText(q) : '';
+        const qCode = q ? normalizeCode(q) : '';
+        const tokens = qNorm ? qNorm.split(/\s+/).filter(Boolean) : [];
+        const hasTokens = tokens.length > 1;
+        const catFilter = state.selectedCategory;
+
+        const list = state.parts.filter(part => {
+          if (catFilter !== 'Todas' && part.category !== catFilter) return false;
+          if (!q) return true;
+
+          const meta = getMeta(part.id);
+          if (meta.searchText.includes(qNorm)) return true;
+          if (qCode.length >= 3) {
+            if (meta.oemNorm.includes(qCode)) return true;
+            if (meta.equivsNorm.some(eq => eq.includes(qCode))) return true;
+          }
+          if (hasTokens && tokens.every(t => meta.searchText.includes(t))) return true;
+          return false;
+        });
+
+        if (state.catalogSort === 'lowestPrice') {
+          list.sort((a, b) => (getMeta(a.id).lowestPrice ?? Infinity) - (getMeta(b.id).lowestPrice ?? Infinity));
+        } else if (state.catalogSort === 'nameAsc') {
+          list.sort((a, b) => a.name.localeCompare(b.name, 'pt-BR'));
+        } else if (state.catalogSort === 'bestRating') {
+          list.sort((a, b) => getMeta(b.id).maxRating - getMeta(a.id).maxRating);
+        }
+        return list;
+      }
+
+      // Hash routing support (helps Android Back button in Capacitor / TWA / browsers)
+      function syncHash(viewName, partId) {
+        let nextHash = '#catalogo';
+        if (viewName === 'detail' && partId) nextHash = '#peca/' + encodeURIComponent(partId);
+        else if (viewName === 'admin') nextHash = '#admin';
+        if (window.location.hash !== nextHash) {
+          try {
+            window.history.pushState(null, '', nextHash);
+          } catch (err) {
+            // Fallback silently in restricted iframe contexts
+          }
+        }
+      }
+
+      function applyHashRoute() {
+        const hash = window.location.hash || '';
+        if (hash === '#admin') {
+          setView('admin', undefined, false);
+        } else if (hash.startsWith('#peca/')) {
+          const id = decodeURIComponent(hash.slice(6));
+          if (state.parts.some(p => p.id === id)) {
+            setView('detail', id, false);
+            return;
+          }
+          setView('catalog', undefined, false);
+        } else {
+          setView('catalog', undefined, false);
+        }
+      }
+
+      function setView(viewName, partId, pushHash = true) {
+        state.view = viewName;
+        if (partId !== undefined) state.selectedPartId = partId;
+        if (pushHash) syncHash(viewName, state.selectedPartId);
+
+        el.viewCatalog.classList.add('hidden');
+        el.viewDetail.classList.add('hidden');
+        el.viewAdmin.classList.add('hidden');
+
+        if (viewName === 'catalog') {
+          el.viewCatalog.classList.remove('hidden');
+          el.btnToggleAdminLabel.textContent = 'Painel Admin (Cadastrar)';
+          renderCatalog();
+        } else if (viewName === 'detail') {
+          el.viewDetail.classList.remove('hidden');
+          el.btnToggleAdminLabel.textContent = 'Painel Admin (Cadastrar)';
+          state.detailOfferFilter = 'Todas';
+          state.detailOfferSort = 'priceAsc';
+          renderDetail();
+        } else if (viewName === 'admin') {
+          el.viewAdmin.classList.remove('hidden');
+          el.btnToggleAdminLabel.textContent = 'Voltar ao Catálogo';
+          renderAdminList();
+          if (!state.editingPartId && el.offerRowsContainer.children.length === 0) {
+            addOfferRow();
+          }
+        }
+        window.scrollTo({ top: 0, behavior: 'auto' });
+      }
+
+      // Schedule catalog render via rAF to keep typing silky smooth
+      function scheduleCatalogRender() {
+        if (renderRafId) cancelAnimationFrame(renderRafId);
+        renderRafId = requestAnimationFrame(() => {
+          renderRafId = null;
+          renderCatalog();
+        });
+      }
+
+      function renderCategoryChips() {
+        const categories = ['Todas', ...Array.from(new Set(state.parts.map(p => p.category).filter(Boolean)))];
+        if (!categories.includes(state.selectedCategory)) state.selectedCategory = 'Todas';
+
+        el.categoryFilters.innerHTML = categories.map(cat => {
+          const active = cat === state.selectedCategory;
+          const cls = active
+            ? 'bg-[#0F172A] text-white border-[#0F172A]'
+            : 'bg-white text-slate-600 border-slate-200 hover:border-slate-300 hover:text-[#0F172A]';
+          return `<button type="button" data-cat-chip="${escapeHtml(cat)}" class="px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors ${cls}">${escapeHtml(cat)}</button>`;
+        }).join('');
+      }
+
+      function renderCatalog() {
+        renderCategoryChips();
+        const filtered = getFilteredParts();
+        el.catalogCount.textContent = `${filtered.length} ${filtered.length === 1 ? 'peça encontrada' : 'peças encontradas'}`;
+
+        if (!filtered.length) {
+          el.catalogGrid.innerHTML = '';
+          el.catalogEmpty.classList.remove('hidden');
+          return;
+        }
+        el.catalogEmpty.classList.add('hidden');
+
+        el.catalogGrid.innerHTML = filtered.map(part => {
+          const meta = getMeta(part.id);
+          const offerCount = (part.offers || []).length;
+          return `
+            <article data-open-part="${escapeHtml(part.id)}" class="card-surface card-interactive rounded-xl p-5 flex flex-col cursor-pointer group">
+              <div class="flex items-start justify-between gap-2 mb-3">
+                <div class="inline-flex items-center gap-1.5 bg-slate-100 border border-slate-200 rounded-md px-2 py-1 max-w-full">
+                  <span class="text-[10px] font-semibold uppercase text-slate-500 tracking-wide">OEM</span>
+                  <span class="code-oem text-xs font-bold text-[#0F172A] truncate">${escapeHtml(part.oem)}</span>
+                  <button
+                    type="button"
+                    data-copy-code="${escapeHtml(part.oem)}"
+                    title="Copiar código OEM"
+                    class="ml-0.5 pl-1.5 border-l border-slate-300 text-[11px] font-medium text-slate-500 hover:text-[#0F172A] transition-colors shrink-0"
+                  >Copiar</button>
+                </div>
+                <span class="text-[11px] font-medium text-slate-500 bg-slate-50 border border-slate-200 rounded px-2 py-0.5 shrink-0">${escapeHtml(part.category)}</span>
+              </div>
+
+              <h2 class="text-base font-bold text-[#0F172A] leading-snug mb-2 group-hover:text-slate-700 transition-colors">
+                ${escapeHtml(part.name)}
+              </h2>
+
+              <p class="text-xs text-slate-600 leading-relaxed mb-4 line-clamp-3 flex-1">
+                ${escapeHtml(part.vehicles)}
+              </p>
+
+              <div class="mb-4">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md border text-[11px] font-semibold ${verdictBadgeClass(part.verdict)}">
+                  ${ICONS.shield}
+                  Veredito: ${escapeHtml(part.verdict || 'Avaliada')}
+                </span>
+              </div>
+
+              <div class="pt-3.5 border-t border-slate-100 flex items-end justify-between gap-2">
+                <div>
+                  <div class="text-[11px] text-slate-500 font-medium">Menor preço (${offerCount} ${offerCount === 1 ? 'oferta' : 'ofertas'})</div>
+                  <div class="text-xl font-extrabold text-[#0F172A] tracking-tight">${meta.lowestPrice ? formatBRL(meta.lowestPrice) : (offerCount > 0 ? 'Consultar oferta' : 'Sem ofertas')}</div>
+                </div>
+                <span class="inline-flex items-center gap-1 text-xs font-semibold text-[#EA580C] group-hover:translate-x-0.5 transition-transform whitespace-nowrap">
+                  Analisar peça
+                  ${ICONS.chevronRight}
+                </span>
+              </div>
+            </article>
+          `;
+        }).join('');
+      }
+
+      function renderDetail() {
+        const part = state.parts.find(p => p.id === state.selectedPartId);
+        if (!part) {
+          setView('catalog');
+          return;
+        }
+
+        const meta = getMeta(part.id);
+        const equivs = part.equivalents || [];
+        const specs = part.specs || [];
+        const tips = part.tips || [];
+
+        let offers = [...(part.offers || [])];
+        if (state.detailOfferFilter !== 'Todas') {
+          offers = offers.filter(o => o.category === state.detailOfferFilter);
+        }
+        if (state.detailOfferSort === 'priceAsc') {
+          offers.sort((a, b) => (Number(a.price) > 0 ? Number(a.price) : Infinity) - (Number(b.price) > 0 ? Number(b.price) : Infinity));
+        } else if (state.detailOfferSort === 'priceDesc') {
+          offers.sort((a, b) => Number(b.price) - Number(a.price));
+        } else if (state.detailOfferSort === 'ratingDesc') {
+          offers.sort((a, b) => Number(b.rating) - Number(a.rating) || Number(a.price) - Number(b.price));
+        }
+
+        el.detailContent.innerHTML = `
+          <!-- Technical Header -->
+          <div class="card-surface rounded-xl p-5 sm:p-7">
+            <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-5">
+              <div class="min-w-0 flex-1">
+                <div class="flex flex-wrap items-center gap-2 mb-3">
+                  <span class="px-2.5 py-0.5 rounded-md text-xs font-semibold bg-slate-100 text-slate-700 border border-slate-200">${escapeHtml(part.category)}</span>
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md border text-xs font-semibold ${verdictBadgeClass(part.verdict)}">
+                    Veredito Técnico: ${escapeHtml(part.verdict || 'Avaliada')}
+                  </span>
+                </div>
+                <h1 class="text-2xl sm:text-3xl font-extrabold text-[#0F172A] tracking-tight mb-4">${escapeHtml(part.name)}</h1>
+
+                <div class="flex flex-wrap items-center gap-2 mb-4">
+                  <div class="inline-flex items-center gap-2 bg-[#0F172A] text-white rounded-lg px-3 py-1.5">
+                    <span class="text-[10px] font-semibold uppercase tracking-wider text-slate-300">OEM Original</span>
+                    <span class="code-oem text-sm font-bold">${escapeHtml(part.oem)}</span>
+                    <button type="button" data-copy-detail="${escapeHtml(part.oem)}" class="ml-1 pl-2 border-l border-slate-600 text-xs text-slate-200 hover:text-white transition-colors">Copiar</button>
+                  </div>
+                </div>
+
+                ${equivs.length ? `
+                  <div class="mb-4">
+                    <div class="text-xs font-semibold uppercase tracking-wide text-slate-500 mb-1.5">Códigos equivalentes / similares</div>
+                    <div class="flex flex-wrap gap-1.5">
+                      ${equivs.map(eq => `
+                        <button type="button" data-copy-detail="${escapeHtml(eq)}" title="Clique para copiar" class="code-oem text-xs font-medium px-2.5 py-1 rounded-md bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 transition-colors">
+                          ${escapeHtml(eq)}
+                        </button>
+                      `).join('')}
+                    </div>
+                  </div>
+                ` : ''}
+
+                <div>
+                  <div class="text-xs font-semibold uppercase tracking-wide text-slate-500 mb-1">Veículos e motores compatíveis</div>
+                  <p class="text-sm text-slate-700 leading-relaxed">${escapeHtml(part.vehicles)}</p>
+                </div>
+              </div>
+
+              <div class="lg:w-64 shrink-0 bg-slate-50 border border-slate-200 rounded-xl p-4">
+                <div class="text-xs font-semibold text-slate-500 uppercase tracking-wide">Menor oferta encontrada</div>
+                <div class="text-3xl font-extrabold text-[#0F172A] mt-1 tracking-tight">${meta.lowestPrice ? formatBRL(meta.lowestPrice) : '—'}</div>
+                <div class="text-xs text-slate-500 mt-1 mb-4">Comparando ${(part.offers || []).length} ${(part.offers || []).length === 1 ? 'opção' : 'opções'} entre original e paralelas</div>
+                <button id="btnJumpOffers" type="button" data-jump-offers="1" class="w-full inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-lg text-sm font-semibold bg-[#EA580C] text-white hover:bg-[#C2410C] transition-colors">
+                  Ir para Ofertas
+                </button>
+              </div>
+            </div>
+
+            ${specs.length ? `
+              <div class="mt-6 pt-5 border-t border-slate-200">
+                <div class="text-xs font-semibold uppercase tracking-wide text-slate-500 mb-3">Especificações críticas</div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                  ${specs.map(s => `
+                    <div class="bg-slate-50 border border-slate-200 rounded-lg px-3.5 py-2.5">
+                      <div class="text-[11px] font-medium text-slate-500">${escapeHtml(s.label)}</div>
+                      <div class="code-oem text-xs sm:text-sm font-bold text-[#0F172A] mt-0.5">${escapeHtml(s.value)}</div>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            ` : ''}
+          </div>
+
+          <!-- Technical Quality Analysis -->
+          <div class="card-surface rounded-xl p-5 sm:p-7">
+            <div class="flex items-center gap-2.5 mb-3">
+              <div class="w-8 h-8 rounded-lg bg-[#0F172A] text-white flex items-center justify-center shrink-0">
+                ${ICONS.checkSquare}
+              </div>
+              <h2 class="text-lg font-bold text-[#0F172A]">Análise Técnica de Qualidade</h2>
+            </div>
+            <p class="text-sm sm:text-[15px] text-slate-700 leading-relaxed whitespace-pre-line">${escapeHtml(part.analysis)}</p>
+          </div>
+
+          <!-- Offers Comparative Table -->
+          <div id="offersSection" class="card-surface rounded-xl overflow-hidden">
+            <div class="p-5 sm:p-6 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <h2 class="text-lg font-bold text-[#0F172A]">Tabela Comparativa de Ofertas</h2>
+                <p class="text-xs text-slate-500 mt-0.5">Filtre por categoria ou ordene por preço e nota técnica.</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <div class="inline-flex rounded-lg border border-slate-200 p-0.5 bg-slate-50">
+                  ${FILTER_CATS.map(fc => {
+                    const active = state.detailOfferFilter === fc;
+                    return `<button type="button" data-offer-filter="${escapeHtml(fc)}" class="px-2.5 py-1 rounded-md text-xs font-medium transition-colors ${active ? 'bg-white text-[#0F172A] shadow-sm' : 'text-slate-600 hover:text-[#0F172A]'}">${escapeHtml(fc)}</button>`;
+                  }).join('')}
+                </div>
+                <select id="detailOfferSort" data-detail-sort="1" aria-label="Ordenar ofertas" class="text-xs bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 text-slate-700 focus:outline-none focus:border-[#0F172A]">
+                  <option value="priceAsc" ${state.detailOfferSort === 'priceAsc' ? 'selected' : ''}>Menor preço</option>
+                  <option value="priceDesc" ${state.detailOfferSort === 'priceDesc' ? 'selected' : ''}>Maior preço</option>
+                  <option value="ratingDesc" ${state.detailOfferSort === 'ratingDesc' ? 'selected' : ''}>Melhor nota</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+                    <th class="py-3 px-4 sm:px-6">Marca</th>
+                    <th class="py-3 px-4">Categoria</th>
+                    <th class="py-3 px-4">Qualidade</th>
+                    <th class="py-3 px-4">Preço</th>
+                    <th class="py-3 px-4">Marketplace</th>
+                    <th class="py-3 px-4 sm:px-6 text-right">Ação</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 text-sm">
+                  ${offers.length ? offers.map(o => `
+                    <tr class="hover:bg-slate-50/80 transition-colors">
+                      <td class="py-3.5 px-4 sm:px-6 font-semibold text-[#0F172A]">${escapeHtml(o.brand)}</td>
+                      <td class="py-3.5 px-4">${offerCategoryBadge(o.category)}</td>
+                      <td class="py-3.5 px-4 whitespace-nowrap">${renderStars(o.rating)}</td>
+                      <td class="py-3.5 px-4 font-extrabold text-[#0F172A] whitespace-nowrap">${formatBRL(o.price)}</td>
+                      <td class="py-3.5 px-4 text-slate-600 whitespace-nowrap">${escapeHtml(o.marketplace)}</td>
+                      <td class="py-3.5 px-4 sm:px-6 text-right whitespace-nowrap">
+                        ${o.url ? `
+                        <a
+                          href="${escapeHtml(safeHttpUrl(o.url))}"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold bg-[#EA580C] text-white hover:bg-[#C2410C] transition-colors"
+                        >
+                          Ver Oferta
+                          ${ICONS.external}
+                        </a>
+                        ` : `
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 text-slate-500 border border-dashed border-slate-300">
+                          Link em breve
+                        </span>
+                        `}
+                      </td>
+                    </tr>
+                  `).join('') : `
+                    <tr>
+                      <td colspan="6" class="py-8 text-center text-sm text-slate-500">Nenhuma oferta cadastrada para este filtro.</td>
+                    </tr>
+                  `}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Practical Tips & Installation Alerts -->
+          ${tips.length ? `
+            <div class="rounded-xl border border-orange-200 bg-[#FFF7ED] p-5 sm:p-6">
+              <div class="flex items-center gap-2.5 mb-3">
+                <div class="w-8 h-8 rounded-lg bg-[#EA580C] text-white flex items-center justify-center shrink-0">
+                  ${ICONS.alert}
+                </div>
+                <h2 class="text-lg font-bold text-[#0F172A]">Dicas Práticas &amp; Alertas de Instalação</h2>
+              </div>
+              <ul class="space-y-2.5">
+                ${tips.map(t => `
+                  <li class="flex items-start gap-2.5 text-sm text-slate-800 leading-relaxed">
+                    <span class="w-1.5 h-1.5 rounded-full bg-[#EA580C] mt-2 shrink-0"></span>
+                    <span>${escapeHtml(t)}</span>
+                  </li>
+                `).join('')}
+              </ul>
+            </div>
+          ` : ''}
+        `;
+      }
+
+      // Admin Offer Row Builder
+      function addOfferRow(data) {
+        const row = document.createElement('div');
+        row.className = 'offer-row bg-slate-50 border border-slate-200 rounded-lg p-3 space-y-2.5';
+        row.innerHTML = `
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+            <div class="sm:col-span-5">
+              <label class="block text-[10px] font-semibold uppercase text-slate-500 mb-0.5">Marca / Linha</label>
+              <input type="text" data-offer="brand" value="${escapeHtml(data?.brand || '')}" placeholder="Ex.: Ford Motorcraft" class="w-full px-2.5 py-1.5 rounded-md border border-slate-300 text-xs bg-white focus:outline-none focus:border-[#0F172A]">
+            </div>
+            <div class="sm:col-span-4">
+              <label class="block text-[10px] font-semibold uppercase text-slate-500 mb-0.5">Classificação</label>
+              <select data-offer="category" class="w-full px-2 py-1.5 rounded-md border border-slate-300 text-xs bg-white focus:outline-none focus:border-[#0F172A]">
+                <option value="Original" ${data?.category === 'Original' ? 'selected' : ''}>Original</option>
+                <option value="Primeira Linha" ${data?.category === 'Primeira Linha' ? 'selected' : ''}>Primeira Linha</option>
+                <option value="Paralela" ${data?.category === 'Paralela' ? 'selected' : ''}>Paralela</option>
+              </select>
+            </div>
+            <div class="sm:col-span-3">
+              <label class="block text-[10px] font-semibold uppercase text-slate-500 mb-0.5">Nota (1 a 5)</label>
+              <select data-offer="rating" class="w-full px-2 py-1.5 rounded-md border border-slate-300 text-xs bg-white focus:outline-none focus:border-[#0F172A]">
+                ${[5, 4, 3, 2, 1].map(n => `<option value="${n}" ${Number(data?.rating ?? 4) === n ? 'selected' : ''}>${n} / 5</option>`).join('')}
+              </select>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-end">
+            <div class="sm:col-span-3">
+              <label class="block text-[10px] font-semibold uppercase text-slate-500 mb-0.5">Preço (R$)</label>
+              <input type="number" step="0.01" min="0" data-offer="price" value="${data?.price ?? ''}" placeholder="79.90" class="w-full px-2.5 py-1.5 rounded-md border border-slate-300 text-xs bg-white focus:outline-none focus:border-[#0F172A]">
+            </div>
+            <div class="sm:col-span-3">
+              <label class="block text-[10px] font-semibold uppercase text-slate-500 mb-0.5">Loja</label>
+              <select data-offer="marketplace" class="w-full px-2 py-1.5 rounded-md border border-slate-300 text-xs bg-white focus:outline-none focus:border-[#0F172A]">
+                <option value="Mercado Livre" ${data?.marketplace === 'Mercado Livre' ? 'selected' : ''}>Mercado Livre</option>
+                <option value="Shopee" ${data?.marketplace === 'Shopee' ? 'selected' : ''}>Shopee</option>
+                <option value="Amazon" ${data?.marketplace === 'Amazon' ? 'selected' : ''}>Amazon</option>
+              </select>
+            </div>
+            <div class="sm:col-span-5">
+              <label class="block text-[10px] font-semibold uppercase text-slate-500 mb-0.5">URL do Link de Afiliado</label>
+              <input type="url" data-offer="url" value="${escapeHtml(data?.url || '')}" placeholder="https://..." class="w-full px-2.5 py-1.5 rounded-md border border-slate-300 text-xs bg-white focus:outline-none focus:border-[#0F172A]">
+            </div>
+            <div class="sm:col-span-1 flex justify-end">
+              <button type="button" data-remove-offer="1" title="Remover oferta" class="w-8 h-8 rounded-md border border-slate-200 bg-white text-slate-400 hover:text-[#EA580C] hover:border-orange-200 flex items-center justify-center transition-colors">
+                ${ICONS.trash}
+              </button>
+            </div>
+          </div>
+        `;
+        el.offerRowsContainer.appendChild(row);
+      }
+
+      function resetAdminForm() {
+        state.editingPartId = null;
+        el.partForm.reset();
+        el.fieldId.value = '';
+        el.adminFormTitle.textContent = 'Cadastrar Nova Peça';
+        el.btnFormSubmit.textContent = 'Salvar Peça no Catálogo';
+        el.btnAdminNewReset.classList.add('hidden');
+        el.offerRowsContainer.innerHTML = '';
+        addOfferRow();
+      }
+
+      function populateAdminForm(part) {
+        state.editingPartId = part.id;
+        el.fieldId.value = part.id;
+        el.fieldName.value = part.name || '';
+        el.fieldCategory.value = part.category || 'Arrefecimento';
+        el.fieldOem.value = part.oem || '';
+        el.fieldVerdict.value = part.verdict || 'Primeira Linha Segura';
+        el.fieldEquivalents.value = (part.equivalents || []).join(', ');
+        el.fieldVehicles.value = part.vehicles || '';
+        el.fieldSpecs.value = (part.specs || []).map(s => `${s.label}: ${s.value}`).join('\n');
+        el.fieldAnalysis.value = part.analysis || '';
+        el.fieldTips.value = (part.tips || []).join('\n');
+
+        el.offerRowsContainer.innerHTML = '';
+        if (part.offers && part.offers.length) {
+          part.offers.forEach(o => addOfferRow(o));
+        } else {
+          addOfferRow();
+        }
+
+        el.adminFormTitle.textContent = 'Editando: ' + part.oem;
+        el.btnFormSubmit.textContent = 'Atualizar Peça';
+        el.btnAdminNewReset.classList.remove('hidden');
+      }
+
+      function renderAdminList() {
+        el.adminTotalCount.textContent = String(state.parts.length);
+        if (!state.parts.length) {
+          el.adminPartsList.innerHTML = '<div class="text-sm text-slate-500 text-center py-6">Nenhuma peça cadastrada. Use o formulário ao lado para adicionar.</div>';
+          return;
+        }
+        el.adminPartsList.innerHTML = state.parts.map(part => {
+          const meta = getMeta(part.id);
+          return `
+            <div class="border border-slate-200 rounded-lg p-3.5 bg-slate-50/60 hover:bg-slate-50 transition-colors">
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5 mb-1">
+                  <span class="code-oem text-[11px] font-bold px-1.5 py-0.5 rounded bg-[#0F172A] text-white">${escapeHtml(part.oem)}</span>
+                  <span class="text-[11px] text-slate-500">${escapeHtml(part.category)}</span>
+                </div>
+                <div class="text-sm font-bold text-[#0F172A] leading-snug truncate">${escapeHtml(part.name)}</div>
+                <div class="text-xs text-slate-500 mt-0.5">
+                  ${(part.offers || []).length} ${(part.offers || []).length === 1 ? 'oferta' : 'ofertas'} • Menor: <strong class="text-slate-700">${meta.lowestPrice ? formatBRL(meta.lowestPrice) : '—'}</strong>
+                </div>
+              </div>
+              <div class="flex items-center gap-2 mt-3 pt-2.5 border-t border-slate-200/70">
+                <button type="button" data-admin-view="${escapeHtml(part.id)}" class="text-xs font-medium text-slate-600 hover:text-[#0F172A] transition-colors">Ver página</button>
+                <span class="text-slate-300">|</span>
+                <button type="button" data-admin-edit="${escapeHtml(part.id)}" class="text-xs font-semibold text-[#0F172A] hover:underline">Editar</button>
+                <span class="text-slate-300">|</span>
+                <button type="button" data-admin-delete="${escapeHtml(part.id)}" class="text-xs font-medium text-[#EA580C] hover:underline ml-auto">Excluir</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // Single delegated event binding (zero leaks on re-renders)
+      function bindEvents() {
+        el.btnLogoHome.addEventListener('click', () => setView('catalog'));
+        el.btnToggleAdmin.addEventListener('click', () => {
+          setView(state.view === 'admin' ? 'catalog' : 'admin');
+        });
+        el.btnBackToCatalog.addEventListener('click', () => setView('catalog'));
+        el.btnEditCurrentPart.addEventListener('click', () => {
+          const p = state.parts.find(item => item.id === state.selectedPartId);
+          setView('admin');
+          if (p) populateAdminForm(p);
+        });
+
+        // Debounced live search
+        el.searchInput.addEventListener('input', (e) => {
+          state.searchQuery = e.target.value;
+          el.btnClearSearch.classList.toggle('hidden', !state.searchQuery.trim());
+          clearTimeout(searchDebounceTimer);
+          searchDebounceTimer = setTimeout(scheduleCatalogRender, 80);
+        });
+        el.btnClearSearch.addEventListener('click', () => {
+          clearTimeout(searchDebounceTimer);
+          el.searchInput.value = '';
+          state.searchQuery = '';
+          el.btnClearSearch.classList.add('hidden');
+          renderCatalog();
+          el.searchInput.focus();
+        });
+
+        // Delegated quick search chips
+        el.quickSearchChips.addEventListener('click', (e) => {
+          const chip = e.target.closest('[data-quick-search]');
+          if (!chip) return;
+          const val = chip.getAttribute('data-quick-search');
+          el.searchInput.value = val;
+          state.searchQuery = val;
+          state.selectedCategory = 'Todas';
+          el.btnClearSearch.classList.remove('hidden');
+          renderCatalog();
+        });
+
+        // Delegated category chips
+        el.categoryFilters.addEventListener('click', (e) => {
+          const chip = e.target.closest('[data-cat-chip]');
+          if (!chip) return;
+          state.selectedCategory = chip.getAttribute('data-cat-chip');
+          renderCatalog();
+        });
+
+        el.catalogSort.addEventListener('change', (e) => {
+          state.catalogSort = e.target.value;
+          renderCatalog();
+        });
+
+        // Delegated catalog grid (copy OEM + open detail)
+        el.catalogGrid.addEventListener('click', (e) => {
+          const copyBtn = e.target.closest('[data-copy-code]');
+          if (copyBtn) {
+            e.stopPropagation();
+            copyToClipboard(copyBtn.getAttribute('data-copy-code'), copyBtn);
+            return;
+          }
+          const card = e.target.closest('[data-open-part]');
+          if (card) {
+            setView('detail', card.getAttribute('data-open-part'));
+          }
+        });
+
+        // Delegated detail content
+        el.detailContent.addEventListener('click', (e) => {
+          const copyBtn = e.target.closest('[data-copy-detail]');
+          if (copyBtn) {
+            copyToClipboard(copyBtn.getAttribute('data-copy-detail'), copyBtn);
+            return;
+          }
+          if (e.target.closest('[data-jump-offers]')) {
+            const offersEl = document.getElementById('offersSection');
+            if (offersEl) offersEl.scrollIntoView({ behavior: 'smooth' });
+            return;
+          }
+          const filterBtn = e.target.closest('[data-offer-filter]');
+          if (filterBtn) {
+            state.detailOfferFilter = filterBtn.getAttribute('data-offer-filter');
+            renderDetail();
+          }
+        });
+        el.detailContent.addEventListener('change', (e) => {
+          if (e.target.matches('[data-detail-sort]')) {
+            state.detailOfferSort = e.target.value;
+            renderDetail();
+          }
+        });
+
+        el.btnResetFilters.addEventListener('click', () => {
+          el.searchInput.value = '';
+          state.searchQuery = '';
+          state.selectedCategory = 'Todas';
+          el.btnClearSearch.classList.add('hidden');
+          renderCatalog();
+        });
+        el.btnEmptyAddNew.addEventListener('click', () => {
+          setView('admin');
+          resetAdminForm();
+        });
+
+        // Admin form & delegated dynamic offer row removal
+        el.btnAddOfferRow.addEventListener('click', () => addOfferRow());
+        el.offerRowsContainer.addEventListener('click', (e) => {
+          const rm = e.target.closest('[data-remove-offer]');
+          if (rm) rm.closest('.offer-row')?.remove();
+        });
+        el.btnAdminNewReset.addEventListener('click', resetAdminForm);
+        el.btnFormCancel.addEventListener('click', resetAdminForm);
+
+        el.partForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const name = el.fieldName.value.trim();
+          const category = el.fieldCategory.value;
+          const oem = el.fieldOem.value.trim().toUpperCase();
+          const verdict = el.fieldVerdict.value;
+          const equivalents = el.fieldEquivalents.value.split(',').map(s => s.trim()).filter(Boolean);
+          const vehicles = el.fieldVehicles.value.trim();
+          const specs = el.fieldSpecs.value
+            .split('\n')
+            .map(line => line.trim())
+            .filter(Boolean)
+            .map(line => {
+              const idx = line.indexOf(':');
+              return idx === -1
+                ? { label: 'Detalhe', value: line }
+                : { label: line.slice(0, idx).trim(), value: line.slice(idx + 1).trim() };
+            });
+          const analysis = el.fieldAnalysis.value.trim();
+          const tips = el.fieldTips.value.split('\n').map(s => s.trim()).filter(Boolean);
+
+          const offers = [];
+          const rows = el.offerRowsContainer.querySelectorAll('.offer-row');
+          for (let i = 0; i < rows.length; i++) {
+            const row = rows[i];
+            const brand = row.querySelector('[data-offer="brand"]').value.trim();
+            const cat = row.querySelector('[data-offer="category"]').value;
+            const rating = Number(row.querySelector('[data-offer="rating"]').value) || 3;
+            const price = parseFloat(row.querySelector('[data-offer="price"]').value);
+            const marketplace = row.querySelector('[data-offer="marketplace"]').value;
+            const url = row.querySelector('[data-offer="url"]').value.trim();
+            if (brand) {
+              offers.push({
+                id: `off-${Date.now()}-${i}`,
+                brand,
+                category: cat,
+                rating,
+                price: Number.isFinite(price) && price > 0 ? price : 0,
+                marketplace,
+                url: url || ''
+              });
+            }
+          }
+
+          const existingId = el.fieldId.value;
+          const payload = {
+            id: existingId || ('part-' + Date.now()),
+            name,
+            category,
+            oem,
+            equivalents,
+            vehicles,
+            verdict,
+            specs,
+            analysis,
+            tips,
+            offers
+          };
+
+          if (existingId) {
+            const idx = state.parts.findIndex(p => p.id === existingId);
+            if (idx !== -1) state.parts[idx] = payload;
+            showToast('Peça atualizada com sucesso!', 'success');
+          } else {
+            state.parts.unshift(payload);
+            showToast('Nova peça cadastrada no catálogo!', 'success');
+          }
+
+          rebuildSearchIndex();
+          savePartsToStorage();
+          resetAdminForm();
+          renderAdminList();
+        });
+
+        // Delegated admin list actions
+        el.adminPartsList.addEventListener('click', (e) => {
+          const viewBtn = e.target.closest('[data-admin-view]');
+          if (viewBtn) {
+            setView('detail', viewBtn.getAttribute('data-admin-view'));
+            return;
+          }
+          const editBtn = e.target.closest('[data-admin-edit]');
+          if (editBtn) {
+            const p = state.parts.find(item => item.id === editBtn.getAttribute('data-admin-edit'));
+            if (p) {
+              populateAdminForm(p);
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+            return;
+          }
+          const delBtn = e.target.closest('[data-admin-delete]');
+          if (delBtn) {
+            const p = state.parts.find(item => item.id === delBtn.getAttribute('data-admin-delete'));
+            if (!p) return;
+            openConfirmModal(
+              'Excluir peça do catálogo?',
+              `Deseja remover "${p.name}" (${p.oem}) e todas as suas ofertas?`,
+              () => {
+                state.parts = state.parts.filter(item => item.id !== p.id);
+                rebuildSearchIndex();
+                savePartsToStorage();
+                if (state.editingPartId === p.id) resetAdminForm();
+                renderAdminList();
+                showToast('Peça excluída com sucesso.', 'success');
+              }
+            );
+          }
+        });
+
+        // JSON Backup Export / Import / Restore
+        el.btnExportJson.addEventListener('click', () => {
+          const blob = new Blob([JSON.stringify(state.parts, null, 2)], { type: 'application/json' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'guiaauto-pecas-backup.json';
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          URL.revokeObjectURL(url);
+          showToast('Backup JSON exportado!', 'success');
+        });
+
+        el.inputImportJson.addEventListener('change', (e) => {
+          const file = e.target.files?.[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = () => {
+            try {
+              const parsed = JSON.parse(String(reader.result));
+              if (!Array.isArray(parsed)) throw new Error('Formato inválido');
+              const clean = parsed.map(sanitizePart).filter(Boolean);
+              if (!clean.length) throw new Error('Nenhuma peça válida encontrada');
+              state.parts = clean;
+              rebuildSearchIndex();
+              savePartsToStorage();
+              renderAdminList();
+              showToast(`Importado com sucesso: ${clean.length} peças.`, 'success');
+            } catch (err) {
+              showToast('Arquivo JSON inválido. Verifique o backup.', 'warn');
+            }
+          };
+          reader.readAsText(file);
+          e.target.value = '';
+        });
+
+        el.btnRestoreDefaults.addEventListener('click', () => {
+          openConfirmModal(
+            'Restaurar exemplos originais?',
+            'Isso substituirá os cadastros atuais pelos 3 exemplos técnicos pré-populados do GuiaAuto Peças.',
+            () => {
+              state.parts = JSON.parse(JSON.stringify(DEFAULT_PARTS));
+              rebuildSearchIndex();
+              savePartsToStorage();
+              resetAdminForm();
+              renderAdminList();
+              showToast('Exemplos restaurados!', 'success');
+            }
+          );
+        });
+
+        // Modal controls
+        el.btnModalCancel.addEventListener('click', closeConfirmModal);
+        el.btnModalConfirm.addEventListener('click', () => {
+          const fn = state.pendingConfirmAction;
+          closeConfirmModal();
+          if (typeof fn === 'function') fn();
+        });
+        el.confirmModal.addEventListener('click', (e) => {
+          if (e.target === el.confirmModal) closeConfirmModal();
+        });
+
+        // Keyboard shortcuts & Android Back / browser hash history
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') {
+            if (!el.confirmModal.classList.contains('hidden')) {
+              closeConfirmModal();
+            } else if (state.view === 'detail') {
+              setView('catalog');
+            }
+          } else if (e.key === '/' && state.view === 'catalog') {
+            const tag = document.activeElement?.tagName;
+            if (tag !== 'INPUT' && tag !== 'TEXTAREA' && tag !== 'SELECT') {
+              e.preventDefault();
+              el.searchInput.focus();
+            }
+          }
+        });
+        window.addEventListener('hashchange', applyHashRoute);
+      }
+
+      // Bootstrap
+      state.parts = loadPartsFromStorage();
+      rebuildSearchIndex();
+      bindEvents();
+      applyHashRoute();
+    })();
+  </script>
+</body>
+</html>
